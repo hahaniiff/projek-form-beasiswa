@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Pendaftaran Beasiswa</title>
+  <link rel="stylesheet" href="styles/form.css">
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container">
+      <h1 class="brand">Form Beasiswa</h1>
+      <nav class="menu">
+        <a href="index.html">Beranda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sec-form section-700">
+    <div class="container">
+      <h2 class="title-form">Form Pendaftaran</h2>
+
+      <form id="beasiswaForm" class="form-wrap">
+        <div class="group">
+          <label>Nama</label>
+          <input type="text" name="nama" required>
+        </div>
+
+        <div class="group">
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+
+        <div class="group">
+          <label>Tempat, Tanggal Lahir (TTL)</label>
+          <input type="text" name="ttl" placeholder="Cirebon, 01-01-2005" required>
+        </div>
+
+        <div class="group">
+          <label>Alamat</label>
+          <input type="text" name="alamat" required>
+        </div>
+
+        <div class="group">
+          <label>Domisili Provinsi</label>
+          <input type="text" name="provinsi" required>
+        </div>
+
+        <div class="group">
+          <label>Domisili Kota/Kabupaten</label>
+          <input type="text" name="kota" required>
+        </div>
+
+        <fieldset class="fieldset edu">
+          <legend>Riwayat Pendidikan</legend>
+
+          <div class="group">
+            <label>Nama SMA</label>
+            <input type="text" name="sma" required>
+          </div>
+
+          <div class="group">
+            <label>Nilai Rata-rata SMA (0 - 100)</label>
+            <input type="number" name="nilai_sma" min="0" max="100" step="0.01" required>
+          </div>
+
+          <div class="group">
+            <label>Nama Perguruan Tinggi</label>
+            <input type="text" name="kuliah" required>
+          </div>
+
+          <div class="group">
+            <label>IP per Semester (maks 5 semester)</label>
+            <div class="ip-grid">
+              <input type="number" name="ip1" min="0" max="4" step="0.01" placeholder="IP Semester 1">
+              <input type="number" name="ip2" min="0" max="4" step="0.01" placeholder="IP Semester 2">
+              <input type="number" name="ip3" min="0" max="4" step="0.01" placeholder="IP Semester 3">
+              <input type="number" name="ip4" min="0" max="4" step="0.01" placeholder="IP Semester 4">
+              <input type="number" name="ip5" min="0" max="4" step="0.01" placeholder="IP Semester 5">
+            </div>
+            <small>Isi sesuai semester yang sudah ditempuh. </small>
+            <button type="button" id="btnCekIp" class="btn btn-ghost">Cek Rata-rata IP</button>
+
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset parent">
+          <legend>Data Orang Tua</legend>
+          <div class="group">
+            <label>Nama Orang Tua</label>
+            <input type="text" name="ortu_nama" required>
+          </div>
+          <div class="group">
+            <label>Pekerjaan Orang Tua</label>
+            <input type="text" name="ortu_pekerjaan" required>
+          </div>
+          <div class="group">
+            <label>Penghasilan Orang Tua per Bulan (Rp)</label>
+            <input type="number" name="ortu_penghasilan" min="0" step="1000" required>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Kirim Pendaftaran</button>
+          <button type="reset" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+
+  <script src="/form.js"></script>
+</body>
+</html>
