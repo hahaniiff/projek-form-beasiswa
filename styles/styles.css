@@ -1,0 +1,335 @@
+
+:root {
+  --bg: #fff;
+  --second-bg:#f8f8ff;
+  --text: #1a1a1a;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-2: #1e40af;
+  --surface: #f3f4f6;
+  --border: #e5e7eb;
+  --radius: 12px;
+  --nav-h: 64px;
+  --container: 980px;
+}
+
+/* RESET & DASAR */
+* {
+  
+  box-sizing: border-box;
+
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 100px;
+}
+
+/* ================= NAV ================= */
+.nav {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  font-weight: 450;
+  z-index: 10;
+}
+
+
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  padding: 0 40px; 
+}
+
+
+.brand {
+  margin-right: 20px;
+  font-size: 1.5rem;
+  color: #2563eb;
+}
+
+
+
+.menu a {
+  margin-left: 24px; 
+  text-decoration: none;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.menu a:hover {
+  font-size: +17px;
+  font-weight: 700;
+}
+
+
+/* ================= BUTTON ================= */
+.switch {
+  border: 1px solid black;
+  padding: 0.5rem;
+  border-radius: 100%;
+}
+
+.switch:hover {
+  background-color: #2563eb;
+  color: #fff;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn:hover {
+  border-color: var(--primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-2);
+  border-color: var(--primary-2);
+}
+
+.btn-big {
+  padding: 12px 18px;
+}
+
+/* ================= SCROLL SNAP ================= */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.snap-container {
+  height: calc(100svh - var(--nav-h));
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* ================= SECTION GLOBAL ================= */
+.section-700 {
+  min-height: 700px;
+  height: 700px;
+  display: grid;
+  align-items: start;
+  padding: clamp(20px, 4vw, 32px) 0 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ================= SECTION 1: WELCOME ================= */
+.sec-welcome {
+  background-image: url(/img/backgroundnew.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;  
+  text-align: center;
+  height: 700px;
+}
+
+.hero {
+  margin-bottom: 150px;
+}
+
+.sec-welcome .title-welcome {
+  font-weight: 900;
+  font-size: 3.7rem;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  margin-bottom: 0px;
+}
+
+.sec-welcome .lead-welcome {
+  color: var(--muted);
+  font-weight: 550;
+  margin-bottom: 15px;
+  margin-top: -8px;
+  font-size: 1rem;
+  max-width: 600px;
+}
+
+.sec-welcome .btn-primary {
+  font-size: 1rem;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+/* ================= SECTION 2: ABOUT ================= */
+.sec-about {
+    background-color: var(--second-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  height: 700px;
+}
+
+.sec-about .title-about {
+  font-weight: 800;
+  font-size: 2.7rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin-bottom: 10px;
+}
+
+.sec-about .text-about {
+  color: var(--muted);
+  margin-bottom: 10px;
+  max-width: 700px;
+}
+
+.sec-about .list-about {
+  padding-left: 18px;
+}
+
+/* ================= SECTION 3: DOKUMENTASI ================= */
+.sec-docs {
+  
+  min-height: auto;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  padding: 0px 0 60px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sec-docs .title-docs {
+  font-weight: 800;
+  font-size: 2.7rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.grid-docs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.doc-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.doc-item img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* ================= SECTION 4: PARTNER ================= */
+.sec-partner {
+    background-color: var(--second-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  height: 400px;
+}
+
+.sec-partner .title-partner {
+  font-weight: 900;
+  font-size: 3.1rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
+}
+
+.sec-partner .text-partner {
+  color: var(--muted);
+  margin-bottom: 10px;
+  max-width: 700px;
+}
+
+.sec-partner .list-partner {
+  padding-left: 18px;
+}
+
+/* ================= SECTION 5: CTA ================= */
+.sec-cta {
+  background-image: url(/img/bg2.png);
+   background-repeat: no-repeat;
+  background-size: cover;
+  /* display: flex; */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 700px;
+}
+
+.sec-cta .title-cta {
+  font-weight: 800;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
+}
+
+.text-cta {
+  color: var(--muted);
+  margin-bottom: 18px;
+  max-width: 480px;
+}
+
+.sec-cta .btn-primary {
+  font-size: 1rem;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  padding: 20px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
